@@ -1,5 +1,6 @@
 #include <Servo.h>
-
+#include <Arduino.h>
+#pragma once
 class HeadServo{
   private:
     const int SERVO_HEAD_PIN = 12;//red - middle row, brown - bottom row

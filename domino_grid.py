@@ -54,6 +54,7 @@ def draw_screen():
     screen.blit(font.render(f'dominoes: {len(selected)}', True, 'white'), (130, HEIGHT + 13))
 
 
+
 def click(pos):
     x = int(pos[0] / step_x)
     y = rows - 1 - int(pos[1] / step_y)

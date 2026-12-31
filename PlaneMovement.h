@@ -1,3 +1,7 @@
+#include "StepperX.h"
+#include "StepperY.h"
+#include <Arduino.h>
+#pragma once
 class PlaneMovement{
   public:
     float place_in_x = 0;
@@ -5,27 +9,25 @@ class PlaneMovement{
     StepperX stepX;
     StepperY stepY;
     PlaneMovement();
+    void moveTo(int x, int y);
+    void activateMotion();
+};
 
-}
+PlaneMovement::PlaneMovement(){}
 
-PlaneMovement::PlaneMovement(){
-  stepX = StepperrX();
-  stepY = StepperY();
-}
-
-void moveTo(int x = -1, int y = -1) {
+void PlaneMovement::moveTo(int x = -1, int y = -1) {
   if (x>=0){
     stepX.moveX(x);
     place_in_x = x;
   }
   if (y>=0){
-    stepY.moveY(y)
+    stepY.moveY(y);
     place_in_y = y;
   }
   activateMotion();
 }
 
-void activateMotion() {
+void PlaneMovement::activateMotion() {
   while ((!stepX.motionComplete()) || (!stepY.motionComplete())) {
     stepX.processMovement();
     stepY.processMovement();

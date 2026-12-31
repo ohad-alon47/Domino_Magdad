@@ -1,5 +1,6 @@
 #include <Servo.h>
-
+#include <Arduino.h>
+#pragma once
 class PushServo{
   private:
     const int SERVO_PUSH_PIN = 11;

@@ -1,5 +1,6 @@
 #include <SpeedyStepper.h>
-
+#include <Arduino.h>
+#pragma once
 class StepperY{
   private:
     const int STEP_PIN = 54;//X
@@ -14,7 +15,7 @@ class StepperY{
     void moveY(int steps);
     void processMovement();
     void zero();
-    void motionComplete();
+    bool motionComplete();
 };
 
 StepperY::StepperY(){
@@ -36,10 +37,6 @@ void StepperY::moveY(int steps){
 
 void StepperY::zero(){
   moveY(-place_in_y);
-}
-
-void StepperY::motionComplete(){
-  stepper.motionComplete();
 }
 
 bool StepperY::motionComplete(){
