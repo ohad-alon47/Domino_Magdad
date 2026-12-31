@@ -31,6 +31,7 @@ timer = pygame.time.Clock()
 fps = 60
 font = pygame.font.Font('freesansbold.ttf', 24)
 send_button = pygame.Rect(10, HEIGHT + 5, 100, 40)
+stop_button = pygame.Rect(300, HEIGHT + 5, 100, 40)
 selected = []
 to_send = []
 waiting = False  # True while the robot is placing a domino
@@ -50,7 +51,9 @@ def draw_screen():
             top = (rows - 1 - y) * step_y  
             pygame.draw.rect(screen, color, (x * step_x, top, DOMINO_WIDTH * SCALE, DOMINO_HEIGHT * SCALE))
     pygame.draw.rect(screen, 'dark green', send_button)
+    pygame.draw.rect(screen, 'dark red', stop_button)
     screen.blit(font.render('Send', True, 'white'), (30, HEIGHT + 13))
+    screen.blit(font.render('Stop', True, 'white'), (325, HEIGHT + 13))
     screen.blit(font.render(f'dominoes: {len(selected)}', True, 'white'), (130, HEIGHT + 13))
 
 
@@ -77,6 +80,9 @@ def send_next():
         print('finished')
         waiting = False
 
+def stop():
+    arduinoData.write('STOP')
+    print('stopped')
 
 # main loop
 run = True
@@ -98,6 +104,11 @@ while run:
                 elif not waiting:
                     to_send = sorted(selected)
                     send_next()
+            if stop_button.collidepoint(event.pos):
+                if not arduinoData:
+                    print('no arduino, stop asked')
+                else:
+                    stop()
             else:
                 click(event.pos)
     pygame.display.flip()
