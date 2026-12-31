@@ -16,6 +16,7 @@ class HeadServo{
   int slotNum;
   HeadServo();
   void skipSlot();
+  void wiggle();
   void setSpeed();
   void stop();
   void goToZero();
@@ -26,7 +27,16 @@ HeadServo::HeadServo(){
   slotNum = 0;
 }
 
-void HeadServo::setSpeed(int speed) {
+void HeadServo::wiggle(){
+  servoHead.write(HEAD_SPEED_FOR_STOP + SPEED);
+  delay(HEAD_SECONDS_FOR_SLOT / 3);
+  servoHead.write(HEAD_SPEED_FOR_STOP - SPEED);
+  delay(2 * HEAD_SECONDS_FOR_SLOT / 3);
+  servoHead.write(HEAD_SPEED_FOR_STOP + SPEED);
+  delay(HEAD_SECONDS_FOR_SLOT / 3);
+}
+
+void HeadServo::setSpeed(int speed){
   servoHead.write(speed);
 }
 
@@ -34,6 +44,7 @@ void HeadServo::skipSlot(){
   servoHead.write(HEAD_SPEED_FOR_MOVE);
   delay(HEAD_SECONDS_FOR_SLOT);
   servoHead.write(HEAD_SPEED_FOR_STOP);
+  wiggle();
   if (++slotNum == SLOTS){
     goToZero();
   }
