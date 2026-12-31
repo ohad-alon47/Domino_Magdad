@@ -1,8 +1,9 @@
 #include "PlaneMovement.h"
 #include "GunControl.h"
 
-GunControl gun;
-PlaneMovement xy;
+//GunControl gun = new GunControl();
+GunControlManual gun = new GunControlManual();
+PlaneMovement xy = new PlaneMovement();
 
 void putDomino(int x,int y){
   xy.moveTo(x,y);
@@ -22,7 +23,7 @@ void loopAction(){
   int x;
   int y;
   String line = String(Serial.readStringUntil('\n'));
-  if (line != "" and line != "done" and line != "done\n"){
+  if ((line != "") && (line != "done") && (line != "done\n") && (line != "STOP")){
     int commaIndex = line.indexOf(',');
     if (commaIndex > 0) {
       String part1 = line.substring(0, commaIndex);
@@ -31,7 +32,7 @@ void loopAction(){
       part2.trim();
       x = part1.toInt();      
       y = part2.toInt();
-      xy.moveTo(x,y);
+      putDomino(x,y);
     }
   }
 }
@@ -42,5 +43,5 @@ void setup(){
 
 void loop() {
   loopAction();
-  Serial.write("done\n")
+  Serial.write("done\n");
   }

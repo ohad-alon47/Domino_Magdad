@@ -8,7 +8,7 @@ class GunControl{
     PushServo push;
     HeadServo head;
     GunControl();
-    void placeDomino();
+    virtual void placeDomino();
 };
 
 GunControl::GunControl(){}
