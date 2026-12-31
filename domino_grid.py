@@ -41,7 +41,6 @@ if PORT != '':
     arduinoData = serial.Serial(PORT, 115200)
     time.sleep(2) 
 
-
 def draw_screen():
     for x in range(cols):
         for y in range(rows):
@@ -56,8 +55,6 @@ def draw_screen():
     screen.blit(font.render('Stop', True, 'white'), (325, HEIGHT + 13))
     screen.blit(font.render(f'dominoes: {len(selected)}', True, 'white'), (130, HEIGHT + 13))
 
-
-
 def click(pos):
     x = int(pos[0] / step_x)
     y = rows - 1 - int(pos[1] / step_y)
@@ -67,7 +64,6 @@ def click(pos):
         selected.remove((x, y))
     else:
         selected.append((x, y))
-
 
 def send_next():
     global waiting
