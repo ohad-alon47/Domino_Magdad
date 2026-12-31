@@ -1,8 +1,8 @@
 #include "PlaneMovement.h"
 #include "GunControl.h"
 
-//GunControl gun = new GunControl();
-GunControlManual gun = new GunControlManual();
+GunControl gun = new GunControl();
+//GunControlManual gun = new GunControlManual();
 PlaneMovement xy = new PlaneMovement();
 
 void putDomino(int x,int y){
